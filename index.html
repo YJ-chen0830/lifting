@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吊裝作業計畫 | Lifting Plan</title>
+<script src="https://yj-chen0830.github.io/jrh-core/jrh-core.js?v=1" defer></script>
+<style>
+  :root{--navy:#0b1f3a;--navy2:#13284a;--gold:#c9a14a;--gold2:#e0bf6e;--bg:#f5f3ee;--ink:#1c2530;--line:#d8d2c2;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Noto Sans TC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f5f3ee;padding:28px 32px;}
+  header h1{margin:0;font-size:22px;}
+  header span{color:var(--gold2);font-size:13px;display:block;margin-top:4px;}
+  main{max-width:1060px;margin:0 auto;padding:28px 20px 60px;}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:24px;}
+  @media(max-width:820px){.grid{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .card h2{font-size:14.5px;margin:0 0 18px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--gold);padding-bottom:10px;}
+  label{display:block;font-size:12px;color:#666;margin:10px 0 4px;font-weight:500;}
+  input,select{width:100%;padding:8px 11px;border:1.5px solid var(--line);border-radius:7px;font-size:13.5px;background:#fafaf8;transition:border-color .15s;}
+  input:focus,select:focus{outline:none;border-color:var(--gold);}
+  .sec{font-size:12px;font-weight:700;color:var(--navy);margin:16px 0 6px;border-left:4px solid var(--gold);padding-left:9px;letter-spacing:.04em;text-transform:uppercase;}
+  .note{font-size:11.5px;color:#999;margin-top:12px;line-height:1.75;background:#f9f7f2;border-radius:6px;padding:9px 12px;}
+  button.calc-btn{margin-top:16px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;letter-spacing:.03em;transition:background .15s,transform .1s;}
+  button.calc-btn:hover{background:var(--navy2);}
+  button.pro-btn{margin-top:12px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--gold);color:var(--navy);font-size:14.5px;font-weight:700;cursor:pointer;letter-spacing:.03em;}
+  button.pro-btn:hover{filter:brightness(1.08);}
+  table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  th{background:var(--navy);color:#f5f3ee;font-weight:600;font-size:12px;padding:9px 10px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  td{padding:9px 10px;font-size:13px;border-bottom:1px solid var(--line);}
+  tr:nth-child(even) td{background:#f9f7f3;}
+  td:last-child{text-align:right;font-weight:700;}
+  .ok{color:#1a7d3a;font-weight:700;}.ng{color:#c0392b;font-weight:700;}
+  details.proc{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fafaf8;overflow:hidden;}
+  details.proc summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:13px;color:var(--navy);user-select:none;list-style:none;display:flex;align-items:center;gap:6px;}
+  details.proc summary::before{content:"▶";font-size:10px;transition:transform .2s;}
+  details[open].proc summary::before{transform:rotate(90deg);}
+  details.proc pre{margin:0;padding:12px 16px 16px;font-family:"Courier New",monospace;font-size:11.5px;line-height:1.9;white-space:pre-wrap;color:#2c3e50;border-top:1px solid var(--line);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .proj-section{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:18px 22px;margin-bottom:20px;}
+  .proj-section h3{margin:0 0 12px;color:var(--navy);font-size:14px;font-weight:700;}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+  .mob-tabs{display:none;}
+  @media screen and (max-width:767px){
+    .mob-tabs{display:flex;background:var(--bg);border-bottom:2px solid var(--line);margin:0 -20px 0;padding:0 20px;}
+    .mob-tab{flex:1;padding:11px 4px;text-align:center;font-size:13.5px;font-weight:700;color:#888;cursor:pointer;background:transparent;border:none;border-bottom:3px solid transparent;}
+    .mob-tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+    .grid{display:block;}
+    .grid>.card{display:none;}
+    .grid>.card.mob-active{display:block;}
+  }
+  @media print{
+    header,.no-print{display:none!important;}
+    body{background:#fff;margin:0;font-size:9pt;line-height:1.5;color:#111;}
+    main{padding:0;max-width:100%!important;}
+    .grid{grid-template-columns:1fr!important;gap:10pt!important;}
+    .card{box-shadow:none!important;border:1px solid #ccc!important;border-radius:4pt!important;padding:10pt 12pt!important;break-inside:avoid;}
+    .card h2{font-size:10.5pt!important;padding-bottom:6pt!important;margin-bottom:9pt!important;}
+    label{font-size:8pt!important;margin:6pt 0 2pt!important;}
+    .sec{font-size:8pt!important;margin:10pt 0 4pt!important;}
+    .note{font-size:7.5pt!important;padding:6pt 9pt!important;}
+    table{border:1px solid #bbb!important;border-radius:0!important;margin-top:6pt!important;}
+    th{font-size:8pt!important;padding:5pt 7pt!important;background:#0b1f3a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    td{font-size:8.5pt!important;padding:5pt 7pt!important;}
+    tr:nth-child(even) td{background:#f5f5f5!important;}
+    details.proc{display:block!important;margin-top:10pt!important;border:1pt solid #0b1f3a!important;border-radius:4pt!important;break-inside:avoid;background:#f9f9f6!important;}
+    details.proc>summary{display:none!important;}
+    details.proc::before{content:"📋  計算過程（供第三方檢核）";display:block;font-weight:700;font-size:8pt;color:#0b1f3a;padding:6pt 10pt 4pt;border-bottom:1px solid #ccc;letter-spacing:.04em;}
+    details.proc>pre{font-size:7pt!important;line-height:1.65!important;white-space:pre-wrap!important;padding:6pt 10pt 10pt!important;color:#1a1a1a!important;font-family:"Courier New",monospace!important;}
+    .proj-section{border:1.5pt solid #0b1f3a!important;border-radius:4pt!important;}
+    button.pro-btn,button.calc-btn{display:none!important;}
+    @page{margin:15mm 12mm;size:A4;}
+  }
+</style>
+</head>
+<body data-tool="lf">
+<header>
+  <h1>🏗 吊裝作業計畫</h1>
+  <span>Lifting Plan · 額定荷重 / 吊索張力 / 支腳接地壓力 · 起重升降機具安全規則</span>
+</header>
+<main>
+
+<div class="proj-section no-print" id="projSection">
+  <h3>📁 專案資訊（列印時帶入計算書封面）</h3>
+  <div class="proj-grid">
+    <div><label>工程名稱</label><input id="pj-name" placeholder="○○大樓新建工程"></div>
+    <div><label>工程地點</label><input id="pj-loc" placeholder="台北市○○區"></div>
+    <div><label>承造廠商</label><input id="pj-contractor" placeholder="○○營造股份有限公司"></div>
+    <div><label>文件編號</label><input id="pj-docno" placeholder="LF-CAL-001"></div>
+    <div><label>計算者</label><input id="pj-calc" placeholder="姓名"></div>
+    <div><label>審核者</label><input id="pj-review" placeholder="姓名"></div>
+    <div><label>計算日期</label><input id="pj-date" type="date"></div>
+  </div>
+</div>
+
+<div class="mob-tabs">
+  <button class="mob-tab active" onclick="switchMobTab('lf-in',this)">📋 輸入參數</button>
+  <button class="mob-tab" id="mobTab-lf-r" onclick="switchMobTab('lf-r',this)">📊 計算結果</button>
+</div>
+<div class="grid">
+  <div class="card mob-active" data-tab="lf-in">
+    <h2>吊裝條件輸入</h2>
+    <div class="sec">吊物</div>
+    <div class="row2">
+      <div><label>吊物重量 W (t)</label><input id="lf-W" type="number" value="8.0" step="0.1" min="0.1"></div>
+      <div><label>吊具重量 Wr (t)（吊鉤+吊索+吊樑）</label><input id="lf-Wr" type="number" value="0.5" step="0.1" min="0"></div>
+    </div>
+    <label>吊物名稱</label>
+    <input id="lf-item" type="text" value="預鑄箱涵" placeholder="鋼構樑、預鑄構件…">
+    <div class="sec">起重機</div>
+    <label>機型／噸數</label>
+    <input id="lf-crane" type="text" value="50t 全地面式起重機" placeholder="例：TADANO GT-550E">
+    <div class="row2">
+      <div><label>作業半徑 R (m)</label><input id="lf-R" type="number" value="12" step="0.5" min="1"></div>
+      <div><label>主臂長度 (m)</label><input id="lf-boom" type="number" value="24" step="0.5" min="5"></div>
+    </div>
+    <label>該半徑額定荷重 Wc (t)（查性能表）</label>
+    <input id="lf-Wc" type="number" value="14.5" step="0.1" min="0.1">
+    <label>負荷率上限（規範慣例 ≦ 額定之 85%）</label>
+    <input id="lf-lim" type="number" value="0.85" step="0.05" min="0.5" max="1">
+    <div class="sec">吊索（鋼索）</div>
+    <div class="row2">
+      <div><label>吊索支數 n</label><input id="lf-n" type="number" value="4" min="1" step="1"></div>
+      <div><label>與鉛垂線夾角 θ (°)</label>
+        <select id="lf-th">
+          <option value="0">0°</option>
+          <option value="15">15°</option>
+          <option value="30" selected>30°</option>
+          <option value="45">45°</option>
+          <option value="60">60°</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label>鋼索破斷荷重 Pb (t/支)</label><input id="lf-Pb" type="number" value="21.6" step="0.1"></div>
+      <div><label>安全係數 SF（規則規定 ≥6）</label><input id="lf-sf" type="number" value="6" step="0.5" min="4"></div>
+    </div>
+    <div class="sec">外伸支腳接地壓</div>
+    <div class="row2">
+      <div><label>起重機全重 G (t)（含配重）</label><input id="lf-G" type="number" value="36" step="0.5"></div>
+      <div><label>單支腳最大分配比 k</label><input id="lf-k" type="number" value="0.8" step="0.05" min="0.5" max="1"></div>
+    </div>
+    <div class="row2">
+      <div><label>鋪板尺寸 B×L (m)</label><input id="lf-bp" type="number" value="1.5" step="0.1" min="0.3"></div>
+      <div><label>×</label><input id="lf-lp" type="number" value="1.5" step="0.1" min="0.3"></div>
+    </div>
+    <label>地盤容許承載力 qa (kN/m²)</label>
+    <input id="lf-qa" type="number" value="200" step="10">
+    <button class="calc-btn" onclick="calcLift()">檢核吊裝作業</button>
+    <div class="note">額定荷重請依起重機性能表（該主臂長×作業半徑）查取。單支腳最大分配比 k 一般取 0.75～0.85（迴轉至支腳正上方最不利工況）。地盤承載力應依現場狀況評估，回填土未壓實區域應加大鋪板。</div>
+  </div>
+  <div class="card" data-tab="lf-r">
+    <h2>檢核結果</h2>
+    <div id="lf-result"><p style="color:#888">尚未計算</p></div>
+    <details class="proc" id="lf-proc" style="display:none">
+      <summary>📋 計算過程（供第三方檢核）</summary>
+      <pre id="lf-proc-text"></pre>
+    </details>
+    <button class="pro-btn no-print" onclick="openPro()">📄 產出計算書 PDF</button>
+  </div>
+</div>
+
+</main>
+<script>
+function switchMobTab(name,btn){
+  btn.parentElement.querySelectorAll('.mob-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  btn.parentElement.nextElementSibling.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('mob-active',c.dataset.tab===name);
+  });
+}
+function openPro(){ JRH.checkEmail(function(){ jrhPrint('吊裝作業計畫計算書'); }); }
+function v(id){return parseFloat(document.getElementById(id).value)||0;}
+function tx(id){return document.getElementById(id).value||'';}
+function f1(x){return x.toFixed(1);}
+function f2(x){return x.toFixed(2);}
+function statusCell(r){return r<=1.0?'<span class="ok">OK（'+f2(r)+'）</span>':'<span class="ng">NG（'+f2(r)+'）</span>';}
+
+function calcLift(){
+  var W=v('lf-W'),Wr=v('lf-Wr');
+  var Wc=v('lf-Wc'),lim=v('lf-lim'),R=v('lf-R');
+  var n=Math.max(1,Math.round(v('lf-n')));
+  var th=parseFloat(document.getElementById('lf-th').value);
+  var Pb=v('lf-Pb'),SF=v('lf-sf');
+  var G=v('lf-G'),k=v('lf-k'),Bp=v('lf-bp'),Lp=v('lf-lp'),qa=v('lf-qa');
+
+  /* 1. 負荷率 */
+  var Wt=W+Wr;
+  var util=Wt/Wc;
+  var ratioU=util/lim;
+
+  /* 2. 吊索張力 */
+  var cosT=Math.cos(th*Math.PI/180);
+  var T=Wt/(n*cosT);           // t/支
+  var Ta=Pb/SF;                // t/支 容許
+  var ratioT=T/Ta;
+
+  /* 3. 支腳接地壓 */
+  var Rmax=k*(G+Wt)*9.81;      // kN
+  var Ap=Bp*Lp;                // m²
+  var pG=Rmax/Ap;              // kN/m²
+  var ratioP=pG/qa;
+
+  var rows=
+    '<tr><td>吊裝總重 Wt＝W＋Wr</td><td>'+f2(Wt)+' t</td></tr>'+
+    '<tr><td>額定荷重 Wc（R='+f1(R)+'m）</td><td>'+f2(Wc)+' t</td></tr>'+
+    '<tr><td>負荷率 Wt/Wc</td><td>'+f1(util*100)+' %</td></tr>'+
+    '<tr><td>負荷率檢核（≦'+(lim*100)+'%）</td><td>'+statusCell(ratioU)+'</td></tr>'+
+    '<tr><td>單索張力 T＝Wt/(n·cosθ)</td><td>'+f2(T)+' t</td></tr>'+
+    '<tr><td>容許張力 Ta＝Pb/SF</td><td>'+f2(Ta)+' t</td></tr>'+
+    '<tr><td>吊索檢核 T/Ta</td><td>'+statusCell(ratioT)+'</td></tr>'+
+    '<tr><td>單支腳最大反力 Rmax</td><td>'+f1(Rmax)+' kN</td></tr>'+
+    '<tr><td>接地壓力 p＝R/(B×L)</td><td>'+f1(pG)+' kN/m²</td></tr>'+
+    '<tr><td>地盤檢核 p/qa</td><td>'+statusCell(ratioP)+'</td></tr>';
+  document.getElementById('lf-result').innerHTML='<table><tr><th>項目</th><th>數值</th></tr>'+rows+'</table>';
+
+  var p='';
+  p+='【吊裝作業計畫計算 · 依起重升降機具安全規則】\n\n';
+  p+='一、吊裝條件\n';
+  p+='  吊物：'+tx('lf-item')+'，W = '+f2(W)+' t；吊具 Wr = '+f2(Wr)+' t\n';
+  p+='  起重機：'+tx('lf-crane')+'，主臂 '+f1(v('lf-boom'))+' m，作業半徑 R = '+f1(R)+' m\n';
+  p+='  該工況額定荷重 Wc = '+f2(Wc)+' t（依性能表查取）\n\n';
+  p+='二、負荷率檢核\n';
+  p+='  吊裝總重 Wt = W + Wr = '+f2(W)+' + '+f2(Wr)+' = '+f2(Wt)+' t\n';
+  p+='  負荷率 = Wt/Wc = '+f2(Wt)+'/'+f2(Wc)+' = '+f1(util*100)+' %\n';
+  p+='  ≦ 規定上限 '+(lim*100)+'% → '+(ratioU<=1?'OK':'NG，請加大機型或縮短作業半徑')+'\n\n';
+  p+='三、吊索張力檢核（'+n+' 支，θ='+th+'°）\n';
+  p+='  T = Wt/(n·cosθ) = '+f2(Wt)+'/('+n+'×'+f2(cosT)+') = '+f2(T)+' t/支\n';
+  p+='  Ta = 破斷荷重/SF = '+f1(Pb)+'/'+SF+' = '+f2(Ta)+' t/支\n';
+  p+='  T/Ta = '+f2(ratioT)+(ratioT<=1?' ≦ 1.0 ∴ OK':' ＞ 1.0 ∴ NG，請加大索徑或減小夾角')+'\n\n';
+  p+='四、外伸支腳接地壓檢核\n';
+  p+='  單支腳最大反力 Rmax = k×(G＋Wt)×g = '+f2(k)+'×('+f1(G)+'+'+f2(Wt)+')×9.81 = '+f1(Rmax)+' kN\n';
+  p+='  鋪板 '+f1(Bp)+'×'+f1(Lp)+' m，A = '+f2(Bp*Lp)+' m²\n';
+  p+='  接地壓 p = '+f1(Rmax)+'/'+f2(Bp*Lp)+' = '+f1(pG)+' kN/m²\n';
+  p+='  p/qa = '+f1(pG)+'/'+f1(qa)+' = '+f2(ratioP)+(ratioP<=1?' ∴ OK':' ∴ NG，請加大鋪板或改善地盤')+'\n';
+  document.getElementById('lf-proc-text').textContent=p;
+  document.getElementById('lf-proc').style.display='';
+  if(window.innerWidth<768){var b=document.getElementById('mobTab-lf-r');if(b)switchMobTab('lf-r',b);}
+}
+</script>
+<script>
+window.jrhDocMeta={
+ "doc": "吊裝作業計畫計算書",
+ "codes": [
+  "勞動部「起重升降機具安全規則」第 62～63 條（吊掛作業）",
+  "勞動部「職業安全衛生設施規則」第 88～99 條",
+  "起重機製造商性能表（額定總荷重表）",
+  "CNS 941 鋼索、吊掛用鋼索安全係數規定（≥6）"
+ ],
+ "notes": [
+  "額定荷重應依實際主臂長度與作業半徑自性能表查取，吊裝中半徑增大時應重新確認。",
+  "吊掛作業應指派具吊掛作業人員資格者為之，起重機操作人員應具備法定資格。",
+  "作業半徑內禁止人員進入，吊物不得從人員上方通過。",
+  "外伸支腳應完全伸出並以鋪板墊實，地盤軟弱或回填未壓實區域應加大鋪板或改善地盤。",
+  "風速達 10 m/s 以上或大雨、雷擊時應停止吊掛作業。",
+  "吊索應檢點無斷絲、扭結、鏽蝕；夾角超過 60° 不得使用。",
+  "本計算書應經專任工程人員或技師確認後，始得作為正式送審文件。"
+ ]
+};
+</script>
+</body>
+</html>
